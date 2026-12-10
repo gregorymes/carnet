@@ -164,7 +164,10 @@ input[type=file]{padding:10px}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .qcard{border:1px solid var(--bd);background:var(--card);border-radius:28px;padding:20px}
 .qcard p{margin:10px 0 0;font-weight:600;white-space:pre-line;font-size:15px;line-height:1.4}
-#app{min-height:100vh;min-height:100dvh}
+html,body{height:100%;overflow:hidden;position:fixed;inset:0;width:100%}
+#app{position:fixed;inset:0;max-width:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#app::-webkit-scrollbar{display:none}
+#app>*{max-width:560px;margin-left:auto;margin-right:auto}
 </style>
 </head><body>
 <div id="app"></div>
@@ -550,7 +553,7 @@ function endSport(){
   if(!any){toast('Indique ce qui s’est passé pour au moins un exercice');return}
   put('pg',pg);
   if(lines.length)put('sp-'+uid(),{date:today(),type:type,min:0,txt:lines.join('\n'),ex:parseEx(lines.join('\n')),auto:1});
-  S.spst={};S.spkg={};S.spt=null;S.spsum=ch;render();window.scrollTo(0,0);
+  S.spst={};S.spkg={};S.spt=null;S.spsum=ch;render();(document.getElementById('app').scrollTop=0);
 }
 
 /* ===== Repas ===== */
@@ -809,7 +812,7 @@ function later(){if(!S.unlocked)return;const a=document.activeElement;if(a&&/^(I
 const PILL={sync:'Synchronisé',offline:'Hors ligne',error:'Erreur de synchro',load:'Synchro…',local:'Local'};
 function paintPill(){const e=$('pill2');if(e)e.textContent=PILL[S.status]||''}
 function refreshScore(){const e=$('scoreblk');if(e){e.outerHTML=scoreBlock(today())}}
-function nav(v){if(MAIN.includes(S.view))S.from=S.view;S.view=v;S.sheet=null;S.anim=true;render();window.scrollTo(0,0)}
+function nav(v){if(MAIN.includes(S.view))S.from=S.view;S.view=v;S.sheet=null;S.anim=true;render();(document.getElementById('app').scrollTop=0)}
 
 /* ===== actions ===== */
 function editDay(fn,d){d=d||today();const o=getDay(d);fn(o);put('dy-'+d,o)}
@@ -834,9 +837,9 @@ document.addEventListener('click',e=>{
   if(a==='sheetx'){if(e.target.closest('[data-stop]'))return;S.sheet=null;S.tmp=null;render();return}
   switch(a){
   case 'key':pressKey(D.v);break;
-  case 'tab':S.from=null;S.view=D.v;S.sheet=null;S.anim=true;render();window.scrollTo(0,0);break;
+  case 'tab':S.from=null;S.view=D.v;S.sheet=null;S.anim=true;render();(document.getElementById('app').scrollTop=0);break;
   case 'go':nav(D.v);break;
-  case 'back':S.view=S.from&&MAIN.includes(S.from)?S.from:'more';S.anim=true;render();window.scrollTo(0,0);break;
+  case 'back':S.view=S.from&&MAIN.includes(S.from)?S.from:'more';S.anim=true;render();(document.getElementById('app').scrollTop=0);break;
   case 'sheet':S.sheet={k:D.v,id:id};S.tmp=null;render();break;
   case 'pd':editDay(o=>{o.p[+D.i].d=o.p[+D.i].d?0:1});render();break;
   case 'pk':case 'td':toggleTask(id);render();break;
